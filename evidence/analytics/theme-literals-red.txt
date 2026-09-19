@@ -1,0 +1,24 @@
+$ python3 -m unittest tests.theme_tokens.ThemeTokens.test_no_hardcoded_chrome_colours
+# before the 1.5.1 fix, 2026-09-18
+
+F
+======================================================================
+FAIL: test_no_hardcoded_chrome_colours (tests.theme_tokens.ThemeTokens.test_no_hardcoded_chrome_colours)
+----------------------------------------------------------------------
+AssertionError: Lists differ: [] != ['Panel.qml:1108: color: Qt.rgba(0, 0, 0, [236 chars]22"']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Panel.qml:1108: color: Qt.rgba(0, 0, 0, 0.35)'
+
+- []
++ ['Panel.qml:1108: color: Qt.rgba(0, 0, 0, 0.35)',
++  'Panel.qml:1222: color: Qt.rgba(1, 1, 1, 0.12)',
++  'LocationEditor.qml:18: property color foreground: "#e5e9f0"',
++  'LocationEditor.qml:19: property color accent: "#8fbcbb"',
++  'LocationEditor.qml:20: property color background: "#171b22"']
+
+FAILED (failures=1)
+
+# test_theme_tokens_in_use failed at the same time: LocationEditor.qml
+# contained no Color.foreground / Color.accent / Color.background binding.
