@@ -15,9 +15,12 @@ import "DashboardModel.js" as Model
 FocusScope {
     id: editor
     property bool loaded: false
-    property color foreground: "#e5e9f0"
-    property color accent: "#8fbcbb"
-    property color background: "#171b22"
+    // Defaults come from the theme, so the notebook follows a theme switch
+    // like the rest of the panel; the panel passes its own (bar-aware)
+    // colours in, and these only stand when it is used on its own.
+    property color foreground: Color.foreground
+    property color accent: Color.accent
+    property color background: Color.background
     property string fontFamily: "sans-serif"
     property var energy: null
     property var locations: []

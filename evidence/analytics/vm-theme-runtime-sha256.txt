@@ -1,0 +1,13 @@
+# Runtime hashed inside test-drive-tesla-theme after the final push, 2026-09-18.
+# Identical to `sha256sum` of the same files in /home/pi/Projects/tesla.omarchy
+# at commit time, so the VM tested exactly the canonical tree.
+4828d95c9464d6e7b1391d894be2bc812533429072e92b64d4b1add04e820d69  Panel.qml
+fe932c017506874f610c5dfb8cf6d2150688c57159f021b1ba3f34d9cecf0604  LocationEditor.qml
+8538979ee6668f0a4e7807aa521307d16437b40f2a72692c1a1b6f4713ad6f5e  MapView.qml
+b2755e8e0bd6baa53158df63359456ffd03cc88f80eeecb1018764438d591d50  TeslaMark.qml
+b31ca566124a4c4e03e839166e8028552c71972b33c3104836d4ca8f8620f994  DashboardModel.js
+3f070768955d1184db4a984f71d000b4cb703aaf10043e7e365c75c303f3623e  bin/tesla
+8af12a2d6ab024ad0efae4200ae1694b83e8593ab733aacf4e4efff1b9b784d1  bin/locations.py
+e7e369242396a20258cc5662eee3f925743fe14be9f8faa579669beabd757be0  tests/native_theme.py
+9bb26d33f3bf33b7c409e4911dc3613f78b7a4377a3670bc5f533758008d5152  tests/theme_tokens.py
+c6be10b773500fbbe4466a3e67a235816e5e6daf334678a43b29e1659947b6ee  manifest.json

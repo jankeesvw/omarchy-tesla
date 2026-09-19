@@ -1,0 +1,18 @@
+{
+  "note": "Current one-screen tree (1.5.x) measured at the guest's stock 1280x800 before the monitor was raised to 1920x1080 for the theme tests. The no-scroll acceptance fails at this size; recorded so the parent can reconcile the small-screen requirement. This worker made colour-only changes and did not alter layout.",
+  "opened": true,
+  "fields": 49,
+  "contentHeight": 828,
+  "cardHeight": 764,
+  "fits": false,
+  "contentWidth": 1238,
+  "cardWidth": 1270,
+  "gridWidth": 1238,
+  "availableCardWidth": 1270,
+  "windowWidth": 1280,
+  "padding": 14,
+  "margin": 5,
+  "screenWidth": 1280,
+  "fitsWidth": true,
+  "columns": [358, 458, 796, 564]
+}

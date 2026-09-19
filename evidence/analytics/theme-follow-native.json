@@ -1,0 +1,26 @@
+{
+  "test": "tests/native_theme.py in test-drive-tesla-theme (Omarchy 4.0.2-1 / Hyprland 0.56.2 / Quickshell 0.3.1), 2026-09-18",
+  "method": "omarchy theme set switched the guest theme Catppuccin -> Catppuccin Latte -> Catppuccin while the panel was open; the panel's own test IPC reported the colours it was drawing with after each switch; quickshell PID was compared before and after",
+  "result": {
+    "dark": {
+      "foreground": "#cdd6f4",
+      "background": "#1e1e2e",
+      "accent": "#89b4fa",
+      "urgent": "#f38ba8",
+      "muted": "#585b70",
+      "liveAccent": "#89b4fa",
+      "lightTheme": false
+    },
+    "light": {
+      "foreground": "#4c4f69",
+      "background": "#eff1f5",
+      "accent": "#1e66f5",
+      "urgent": "#d20f39",
+      "muted": "#acb0be",
+      "liveAccent": "#1e66f5",
+      "lightTheme": true
+    },
+    "shellPidUnchanged": true
+  },
+  "assertions": "each reported colour equals the active theme's colors.toml value (with the shell's color0/color4/color7 fallbacks); lightTheme tracks background luminance; accent and background differ between the two themes; the shell never restarted"
+}

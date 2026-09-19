@@ -1105,7 +1105,10 @@ Panel {
           // one shows the block the car is parked on.
           height: Math.round(width * 2 / 3)
           radius: Style.space(6)
-          color: Qt.rgba(0, 0, 0, 0.35)
+          // What shows at the rounded corners before the tiles land: the
+          // theme's own background, dimmed, so a light theme does not get a
+          // black hole in its panel.
+          color: Util.alpha(Color.background, 0.35)
           clip: true
 
           MapView {
@@ -1219,7 +1222,10 @@ Panel {
             width: parent.width
             height: Style.space(6)
             radius: height / 2
-            color: Qt.rgba(1, 1, 1, 0.12)
+            // The track is the theme's ink at low alpha, so it reads as a
+            // groove against the card in a dark theme and a light one alike;
+            // a literal white wash vanished on a light theme's card.
+            color: Util.alpha(root.foreground, 0.12)
 
             Rectangle {
               width: parent.width * Math.max(0, Math.min(1,
@@ -1960,6 +1966,19 @@ Panel {
   // to see what a moving car looks like without one.
   IpcHandler {
     target: "jankeesvw.tesla.test"
+
+    function hex(c) {
+      function p(v) { var s = Math.round(v * 255).toString(16); return s.length < 2 ? "0" + s : s }
+      return "#" + p(c.r) + p(c.g) + p(c.b)
+    }
+
+    // The colours the panel is actually drawing with right now, so a test can
+    // switch the theme underneath it and watch them follow without a restart.
+    function theme(): string {
+      return JSON.stringify({foreground: hex(root.foreground), background: hex(Color.background),
+        accent: hex(Color.accent), urgent: hex(Color.urgent), muted: hex(Color.muted),
+        liveAccent: hex(root.liveAccent), lightTheme: root.lightTheme})
+    }
 
     // Whether the whole panel fits the screen it is on, which is the one
     // promise this layout makes: everything, no scrolling. `fits` compares
