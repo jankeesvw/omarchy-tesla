@@ -1,5 +1,23 @@
 # Tesla native data view — implementation evidence and handoff
 
+## 2026-09-18 follow-up: system-theme following reconciled and verified (1.5.1, commit `7f03e29`)
+
+**Discovery (from the actual installed shell and live plugins, not assumption):** the shell exposes the `Color` singleton (`/usr/share/omarchy/shell/Commons/Color.qml`) with `foreground`, `background`, `accent`, `urgent`, `muted` plus per-surface roles, and `Style`/`Util` beside it. Runtime theme switches push new colors through the shell's `applyTheme(colorsB64, shellB64)` IPC (`shell.qml:1592`), which re-runs `Color.loadColors`/`loadShell` — so anything bound to `Color.*` re-evaluates live without a shell restart. Live plugins (`pi.power` etc.) consume exactly these tokens. Theme directories are slugified on disk (`catppuccin-latte`); `omarchy theme set <Display Name>` applies live.
+
+**What was still hardcoded (and is fixed):** the data columns and notebook already followed the theme through injected properties, but `LocationEditor.qml`'s standalone defaults were a hardcoded Nord palette, the map's corner wash was `Qt.rgba(0,0,0,0.35)`, and the battery bar's track was `Qt.rgba(1,1,1,0.12)` — invisible on a light theme's card. All three now derive from `Color`/`Util.alpha`. Deliberately kept literal: the three semantic state colours (parked green, moving yellow, charging red — a state that followed the accent would stop reading as a state) and MapView's tile-contrast overlays (map tiles are not theme surfaces; each is keyed on `lightMap`/`darkMap`).
+
+**TDD:** [tests/theme_tokens.py](../../tests/theme_tokens.py) failed first on exactly the five literals ([red evidence](theme-tokens-red.txt)), then passed after the fix; it is wired into `test/all` and guards against new chrome literals outside the documented exceptions. [tests/native_theme.py](../../tests/native_theme.py) drives a live guest: it switches the theme dark → light → dark under an open panel and asserts the panel's own reported colours equal each theme's `colors.toml` while the shell keeps its PID.
+
+**VM verification (`test-drive-tesla-theme`, fresh clone from the plugin checkpoint; standby untouched; synthetic fixture only):**
+- [Native theme-follow result](theme-follow-native.json): Catppuccin (dark) and Catppuccin Latte (light) colours matched exactly, `lightTheme` tracked luminance, **shell PID unchanged** — live following, no restart.
+- Native no-scroll and tariff-notebook suites reran green at 1920×1080 against the final artifact; [tested runtime hashes](vm-theme-runtime-sha256.txt) match the canonical tree byte-for-byte.
+- Screenshots (private, `~/Screenshots`): [Tokyo Night](/home/pi/Screenshots/tesla-theme-vm-dark-tokyo-night.png), [Catppuccin Latte](/home/pi/Screenshots/tesla-theme-vm-light-catppuccin-latte.png), [Everforest](/home/pi/Screenshots/tesla-theme-vm-everforest.png). Pixel sampling: panel card average (26,28,41) → (237,238,242) → (46,54,61); each shot contains thousands of samples matching that theme's accent.
+- Task VM stopped after testing; standby left running. No host theme, plugin, bar, or shell was changed; no vehicle access or credentials entered the VM.
+
+**Residual (for the parent, unchanged by this work):** at the guest's stock 1280×800 the one-screen panel does not fit ([measurement](fits-1280x800-fails.json): content 828px vs card 764px). The 1.5.x no-scroll acceptance holds at 1920×1080 but not at 800px-tall screens; reconciling small screens is a layout decision left to the parent. Host deployment/reload remains with the parent as before.
+
+---
+
 ## Status: working data view tested; final concurrent integration NOT deployed
 
 Implemented the analytics/data work in **`/home/pi/Projects/tesla.omarchy`**, the canonical existing plugin repository, not a website. A concurrent writer restored the old cockpit and click-to-wake while this worker was testing, and committed the combined tree as **`257e5bf`** (`checkpoint: hermes' data view integrated beside the restored cockpit — not finished`). This worker did not make that commit and has not reverted that writer's work.
