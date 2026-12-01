@@ -947,8 +947,12 @@ cmd_notify() {
   command -v notify-send >/dev/null 2>&1 || fail_json "notify-send is not installed"
   # The mark goes along as a path: no icon theme ships one. Red rather than the
   # theme's foreground, because a picture a notification brings is not tinted.
+  # Sent as the app icon as well as the picture: the toast draws the picture,
+  # and the app icon is the one that is kept with a notification afterwards.
   [ -r "$icon" ] || icon=car
-  notify-send -a Tesla -i "$icon" -- "$title" "$body" >/dev/null 2>&1 \
+  # An older notify-send has no -n, and then the picture alone has to do.
+  notify-send -a Tesla -n "$icon" -i "$icon" -- "$title" "$body" >/dev/null 2>&1 \
+    || notify-send -a Tesla -i "$icon" -- "$title" "$body" >/dev/null 2>&1 \
     || fail_json "notify-send failed"
   printf '{"ok":true}\n'
 }
