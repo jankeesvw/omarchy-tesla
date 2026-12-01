@@ -78,6 +78,7 @@ CACHE_DIR="${OMARCHY_TESLA_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/omarchy-te
 # cwd is not the plugin dir.
 here=$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 PLACE_JQ="$here/place.jq"
+NOTIFY_ICON="$here/tesla.svg"
 # Cache files from before country-aware formatting lack number_first.
 PLACE_CACHE_USABLE='.ok == true and (.number_first | type == "boolean")'
 
@@ -942,9 +943,12 @@ cmd_place() {
 # and never a command, and where the answer is a line of JSON like everything
 # else's.
 cmd_notify() {
-  local title="$1" body="${2-}"
+  local title="$1" body="${2-}" icon="$NOTIFY_ICON"
   command -v notify-send >/dev/null 2>&1 || fail_json "notify-send is not installed"
-  notify-send -a Tesla -i car -- "$title" "$body" >/dev/null 2>&1 \
+  # The mark goes along as a path: no icon theme ships one. Red rather than the
+  # theme's foreground, because a picture a notification brings is not tinted.
+  [ -r "$icon" ] || icon=car
+  notify-send -a Tesla -i "$icon" -- "$title" "$body" >/dev/null 2>&1 \
     || fail_json "notify-send failed"
   printf '{"ok":true}\n'
 }
